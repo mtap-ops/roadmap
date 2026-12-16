@@ -1,0 +1,144 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3a3ba5e4-6f0b-4124-a6ea-7330eba0ea77",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "cityName": "Islamabad",
+        "language": "English"
+      },
+      "type": "n8n-nodes-base.openWeatherMap",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "eb7708d4-1b22-4fcf-8656-aaf9e99dc350",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "b15R2gAGvkIDVuHR",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "maarij@shiza.ai",
+        "subject": "Today's Weather Update",
+        "emailType": "text",
+        "message": "=current weather is {{ $json.main.temp }} in {{ $json.name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        96
+      ],
+      "id": "8db3b4b1-7bc1-48ad-9b8b-6432c8317efc",
+      "name": "Send a message",
+      "webhookId": "f8b0ecef-562a-44c1-a777-38a77d4dbc26",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uvCg1Qktw4a6Dvu4",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5ff9632a-b41f-43ef-aba3-9fb22d8615f5",
+              "leftValue": "={{ $json[\"temperature\"] }}",
+              "rightValue": 20,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "9df06e64-c195-4523-99cd-9f0d481d34cd",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "OpenWeatherMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "169ea303-7fd9-4ab5-86da-a2336cc0a94b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "827d816823c0a0278d91bf4c85ea79b4bdf56a6745068e38883ce6b93bb7a429"
+  },
+  "nodeGroups": [],
+  "id": "Bhx7DUy0iYWVYgSp",
+  "tags": []
+}

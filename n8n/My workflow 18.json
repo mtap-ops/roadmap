@@ -1,0 +1,167 @@
+{
+  "name": "My workflow 18",
+  "nodes": [
+    {
+      "parameters": {
+        "command": "python \"C:\\Users\\Metech\\Desktop\\python\\app.py\\bot.py\""
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        0
+      ],
+      "id": "917a75c4-659c-4528-b478-2aec2c0355cd",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        0
+      ],
+      "id": "97d116e4-f033-485c-9ba2-ee0eba75f577",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2c3f1858-5376-4394-963a-7832283d2631",
+              "leftValue": "={{ $json.stdout }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "b933a81d-4bcd-4fbe-88b9-00a09ae55770",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://discord.com/api/webhooks/1581821599966040095/XX8lRUi_PJ6U5q8tJpLJvPJBEduvQjiIwEXmfFilZlWCzalewviScgOSOrmryY9lUnZz",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "={{ $json.stdout }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -32,
+        -16
+      ],
+      "id": "9d1a2397-0459-43b6-8206-b8244efaefcc",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "command": "python \"C:\\Users\\Metech\\Desktop\\python\\app.py\\bot.py\" mark"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -16
+      ],
+      "id": "e8bdeccc-2f60-4d09-8e5b-4134370699be",
+      "name": "Execute Command1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Execute Command1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "831f29f4-5cb9-4b05-97fa-714818a2692b",
+  "meta": {
+    "instanceId": "827d816823c0a0278d91bf4c85ea79b4bdf56a6745068e38883ce6b93bb7a429"
+  },
+  "nodeGroups": [],
+  "id": "CUnQ3jtcsdl1VUJR",
+  "tags": []
+}
